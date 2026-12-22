@@ -1,14 +1,14 @@
-// Offline support: serve the app from cache instantly, refresh the cache in the background.
+// Offline support for every list (one worker covers the whole site): serve the app from cache instantly, refresh the cache in the background.
 // Bump VERSION after changing any file so phones pick up the update.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `checklist-${VERSION}`;
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icons/apple-touch-icon.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './', './index.html', './manifest.webmanifest',
+  './groceries/', './groceries/index.html', './groceries/manifest.webmanifest',
+  './shows/', './shows/index.html', './shows/manifest.webmanifest',
+  './app.js', './app.css',
+  ...['', 'groceries-', 'shows-'].flatMap((p) =>
+    ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png'].map((f) => `./icons/${p}${f}`)),
 ];
 
 self.addEventListener('install', (event) => {
